@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Flexbox Documentation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav id="navbar">
+    <header>CSS Flexbox Guide</header>
+    <a class="nav-link" href="#Introduction">Introduction</a>
+    <a class="nav-link" href="#Flex_Container">Flex Container</a>
+    <a class="nav-link" href="#Flex_Direction">Flex Direction</a>
+    <a class="nav-link" href="#Justify_and_Align">Justify and Align</a>
+    <a class="nav-link" href="#Flex_Items">Flex Items</a>
+  </nav>
+
+  <main id="main-doc">
+    
+    <section class="main-section" id="Introduction">
+      <header>Introduction</header>
+      <p>The Flexible Box Module, usually referred to as Flexbox, was designed as a one-dimensional layout model. It offers an efficient way to lay out, align, and distribute space among items in a container, even when their size is unknown or dynamic.</p>
+      <p>Unlike traditional block and inline layouts, Flexbox gives the container the ability to alter its items' width and height to best fill the available space on any display device.</p>
+      <ul>
+        <li>Works in one dimension at a time (either a row or a column).</li>
+        <li>Simplifies vertical centering and equal-height columns.</li>
+        <li>Adapts easily to different screen sizes without complex math.</li>
+      </ul>
+    </section>
+
+    <section class="main-section" id="Flex_Container">
+      <header>Flex Container</header>
+      <p>To start using the Flexbox model, you must first define a flex container. You do this by setting the <code>display</code> property of a parent element to <code>flex</code> or <code>inline-flex</code>.</p>
+      <p>Once applied, all direct children of that parent automatically become flex items and obey flex layout rules.</p>
+      <code>.container {
+  display: flex;
+}</code>
+      <p>By default, flex items will try to fit onto one single line. You can change that and allow the items to wrap onto multiple lines as needed using the <code>flex-wrap</code> property.</p>
+      <code>.container {
+  display: flex;
+  flex-wrap: wrap;
+}</code>
+    </section>
+
+    <section class="main-section" id="Flex_Direction">
+      <header>Flex Direction</header>
+      <p>The <code>flex-direction</code> property establishes the main-axis, thus defining the direction flex items are placed in the flex container.</p>
+      <p>Think of flex items as primarily laying out either in horizontal rows or vertical columns.</p>
+      <ul>
+        <li><code>row</code>: Left to right in left-to-right languages (default).</li>
+        <li><code>row-reverse</code>: Right to left in left-to-right languages.</li>
+        <li><code>column</code>: Same as row but top to bottom.</li>
+        <li><code>column-reverse</code>: Same as row-reverse but bottom to top.</li>
+      </ul>
+      <code>.container {
+  flex-direction: column;
+}</code>
+    </section>
+
+    <section class="main-section" id="Justify_and_Align">
+      <header>Justify and Align</header>
+      <p>Alignment in Flexbox happens along two axes: the main axis and the cross axis. The <code>justify-content</code> property defines alignment along the main axis.</p>
+      <p>It helps distribute extra free space leftover when either all the flex items on a line are inflexible, or are flexible but have reached their maximum size.</p>
+      <code>.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}</code>
+      <p>Meanwhile, <code>align-items</code> defines the default behavior for how flex items are laid out along the cross axis on the current line.</p>
+    </section>
+
+    <section class="main-section" id="Flex_Items">
+      <header>Flex Items</header>
+      <p>While layout direction and alignment are controlled by the parent container, individual child elements can override rules or define how they scale.</p>
+      <p>The <code>flex-grow</code> property defines the ability for a flex item to grow if necessary. It accepts a unitless value that serves as a proportion.</p>
+      <code>.item {
+  flex-grow: 1;
+  align-self: flex-end;
+}</code>
+      <p>You can also use the <code>align-self</code> property on an individual item to override the container's <code>align-items</code> value.</p>
+    </section>
+
+  </main>
+
+</body>
+</html>
