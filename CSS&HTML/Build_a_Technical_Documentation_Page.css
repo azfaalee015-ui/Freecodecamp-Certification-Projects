@@ -11,7 +11,6 @@ body {
   background-color: #f8fafc;
 }
 
-/* Fixed Left Sidebar */
 #navbar {
   position: fixed;
   top: 0;
@@ -80,7 +79,6 @@ body {
   color: #334155;
 }
 
-/* Code Blocks & Inline Code */
 .main-section code {
   display: block;
   background-color: #1e293b;
@@ -103,7 +101,6 @@ body {
   border-radius: 4px;
 }
 
-/* Media Query for Mobile & Tablets */
 @media (max-width: 768px) {
   #navbar {
     position: relative;
