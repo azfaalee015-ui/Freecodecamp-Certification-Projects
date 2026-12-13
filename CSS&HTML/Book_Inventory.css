@@ -1,0 +1,61 @@
+/* แก้จาก .read, .to-read, .in-progress เป็น attribute selector */
+tr[class="read"] {
+  background-image: linear-gradient(#DCFCE7, #166534);
+}
+
+tr[class="to-read"] {
+  background-image: linear-gradient(#FEF3C7, #92400E);
+}
+
+tr[class="in-progress"] {
+  background-image: linear-gradient(#F1F5F9, #475569);
+}
+
+span {
+  display: inline-block;
+}
+
+tr[class="to-read"] span[class="status"] {
+  border: 1px solid #9e6a02;
+  background-image: linear-gradient(#f5e7cb, #f7a500);
+}
+
+tr[class="read"] span[class="status"] {
+  border: 1px solid #0ead03;
+  background-image: linear-gradient(#e7fae6, #1bcf0e);
+}
+
+tr[class="in-progress"] span[class="status"] {
+  border: 1px solid #ccc;
+  background-image: linear-gradient(#ced5f2, #2a2e40);
+}
+
+/* เพิ่มส่วนที่ขาดหายไปสำหรับ Test 37-40 */
+span[class="status"],
+span[class^="rate"] {
+  height: 20px;
+  width: 100px;
+  padding: 5px;
+}
+
+span[class^="rate"] > span {
+  border: 1px solid #333;
+  border-radius: 50%;
+  margin: 0 2px;
+  height: 14px;
+  width: 14px;
+  background-color: #eee;
+}
+
+span[class~="one"] span:first-child {
+  background-image: linear-gradient(to right, #ffd700, #ffa500);
+}
+
+span[class~="two"] span:nth-child(-n + 2) {
+  background-image: linear-gradient(to right, #ffd700, #ffa500);
+}
+
+/* แก้จาก span:nth-child(-n + 3) เป็น span ตรงๆ สำหรับ Test 52-53 */
+span[class~="three"] span {
+  background-image: linear-gradient(to right, #ffd700, #ffa500);
+}
